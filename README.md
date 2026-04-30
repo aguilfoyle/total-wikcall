@@ -10,6 +10,10 @@ This is a personal project. It is wired up to one specific workflow (Obsidian
 on macOS with a PARA-style folder layout), but the engine is generic enough
 that the layout assumptions are isolated to a couple of files.
 
+**Status: work in progress.** The engine, CLI, and MCP server work for my
+daily use, but interfaces, folder conventions, and the MCP tool surface can
+change without notice. Pin a commit if you want stability.
+
 ## Why I built this
 
 I keep most of what I think about in markdown notes. Until recently those notes
@@ -140,6 +144,62 @@ for references, `1-Atlas/Notes` for decisions and insights, `2-Calendar/Daily`
 for logs, `3-Efforts/Areas/{Finance,Health,Projects,Work,Learning}` for
 domain-specific notes, `3-Efforts/Active/` for plans, `4-Archive/` for
 completed plans.
+
+## Vault conventions
+
+The engine assumes a vault that follows a PARA-ish layout with frontmatter
+keys it recognizes. None of these are runtime requirements, but
+auto-placement and metadata inference produce better results when the vault
+matches the conventions below.
+
+### Directory layout
+
+```
+Wikcall/
+  0-Inbox/                  connections-report and untriaged captures
+  1-Atlas/
+    Notes/                  decisions, insights
+    Sources/                references, procedures
+    MOCs/                   not indexed
+    Templates/              not indexed
+  2-Calendar/
+    Daily/                  daily notes, YYYY-MM-DD.md
+  3-Efforts/
+    Active/                 active plans
+    Areas/
+      Finance/  Health/  Projects/  Work/  Learning/
+  4-Archive/                completed plans, not indexed
+```
+
+### Frontmatter
+
+Recognized keys, in the order I keep them:
+
+- `tags`: array of lowercase strings.
+- `created`, `updated`: ISO 8601 timestamps.
+- `domain`: one of `finance`, `health`, `dev`, `work`, `personal`, `learning`, `general`.
+- `category`: one of `note`, `decision`, `reference`, `insight`, `procedure`, `log`, `plan`.
+- `status`: for plans only. One of `active`, `completed`, `archived`.
+- `source`: free-form. Conventionally `agent:claude-code` for notes written by an MCP client.
+
+If a key is missing, the engine infers it from the file path (see
+`packages/indexer/indexer.ts`, function `inferMetadata`).
+
+### Obsidian plugins I use
+
+These are not required by the engine. They are what I run to make the human
+side of the workflow nicer:
+
+- **Templater**: scaffolds new notes with frontmatter and date logic. Makes
+  it easy to create a plan or daily note with the shape the engine expects.
+- **Calendar**: sidebar UI for jumping to daily notes. Produces date-stamped
+  files in `2-Calendar/Daily/` that match the `YYYY-MM-DD.md` convention.
+- **Update time on edit**: auto-writes the `updated:` frontmatter field on
+  save, so the engine sees an accurate last-edit time without me thinking
+  about it.
+
+The engine itself has no plugin dependencies. It works against any Obsidian
+vault that follows the directory and frontmatter conventions above.
 
 ## Requirements
 
