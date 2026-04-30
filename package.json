@@ -1,0 +1,49 @@
+{
+  "name": "total-wikcall",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first personal knowledge engine: SQLite + sqlite-vec for vector search, Ollama for embeddings, paired with a Model Context Protocol server that exposes the knowledge base to Claude Code and other MCP clients.",
+  "license": "MIT",
+  "author": "Alan Guilfoyle-Speese",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aguilfoyle/total-wikcall.git"
+  },
+  "keywords": [
+    "knowledge-base",
+    "vector-search",
+    "sqlite-vec",
+    "ollama",
+    "embeddings",
+    "mcp",
+    "model-context-protocol",
+    "obsidian",
+    "rag",
+    "local-first"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --import tsx --test packages/**/*.test.ts",
+    "dev": "tsx"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "better-sqlite3": "^11.0.0",
+    "chokidar": "^5.0.0",
+    "commander": "^13.0.0",
+    "fast-glob": "^3.3.0",
+    "gray-matter": "^4.0.3",
+    "sqlite-vec": "^0.1.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}
